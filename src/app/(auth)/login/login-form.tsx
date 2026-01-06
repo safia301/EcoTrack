@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect, useActionState, useState } from "react";
+import { useEffect, useActionState } from "react";
 import { Loader2 } from "lucide-react";
 import { authenticate } from '@/lib/actions';
 
@@ -49,11 +49,6 @@ export default function LoginForm() {
         </div>
         <Input name="password" id="password" type="password" required defaultValue="password" disabled={isPending} />
       </div>
-      {errorMessage && (
-        <div className="flex items-center gap-2 text-sm text-destructive">
-            <p>{errorMessage}</p>
-        </div>
-      )}
       <Button type="submit" className="w-full" disabled={isPending}>
         {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         Login
