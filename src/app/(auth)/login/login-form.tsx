@@ -8,10 +8,12 @@ import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { authenticate } from '@/lib/actions';
+import { useFormState } from 'react-dom';
 
 export default function LoginForm() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, dispatch] = useFormState(authenticate, undefined);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -26,8 +28,8 @@ export default function LoginForm() {
         title: "Login Failed",
         description: error,
       });
-      setIsLoading(false);
     }
+    setIsLoading(false);
   };
 
   return (
@@ -55,6 +57,11 @@ export default function LoginForm() {
         </div>
         <Input name="password" id="password" type="password" required defaultValue="password" disabled={isLoading} />
       </div>
+      {errorMessage && (
+        <div className="flex items-center gap-2 text-sm text-destructive">
+            <p>{errorMessage}</p>
+        </div>
+      )}
       <Button type="submit" className="w-full" disabled={isLoading}>
         {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         Login

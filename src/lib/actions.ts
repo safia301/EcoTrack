@@ -6,14 +6,18 @@ import { getUserByEmail } from './data';
 
 export async function authenticate(formData: FormData) {
   const email = formData.get('email') as string;
+  const password = formData.get('password') as string;
   
   try {
     const user = await getUserByEmail(email);
     if (!user) {
-      return 'Invalid email address. Please try again.';
+      return 'Invalid email or password. Please try again.';
     }
     
-    // In a real app, you would also validate the password here.
+    // In a real app, you would use a secure password hashing and comparison library.
+    if (user.password !== password) {
+      return 'Invalid email or password. Please try again.';
+    }
     
     cookies().set('eco-track-user-id', user.id, { httpOnly: true, path: '/' });
   } catch (error) {

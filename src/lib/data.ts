@@ -4,11 +4,11 @@ import { PlaceHolderImages } from './placeholder-images';
 const getAvatarUrl = (seed: number) => PlaceHolderImages.find(p => p.id === `avatar-${seed}`)?.imageUrl || '';
 
 export const users: User[] = [
-  { id: 'user-1', name: 'Alice Johnson', email: 'alice@example.com', role: 'customer', avatarUrl: getAvatarUrl(1) },
-  { id: 'user-2', name: 'Bob Williams', email: 'bob@example.com', role: 'customer', avatarUrl: getAvatarUrl(2) },
-  { id: 'user-3', name: 'Charlie Brown', email: 'charlie@support.ecotrack.com', role: 'support', avatarUrl: getAvatarUrl(3) },
-  { id: 'user-4', name: 'Diana Miller', email: 'diana@support.ecotrack.com', role: 'support', avatarUrl: getAvatarUrl(4) },
-  { id: 'user-5', name: 'Eve Davis', email: 'eve@admin.ecotrack.com', role: 'admin', avatarUrl: getAvatarUrl(5) },
+  { id: 'user-1', name: 'Alice Johnson', email: 'alice@example.com', role: 'customer', avatarUrl: getAvatarUrl(1), password: 'password' },
+  { id: 'user-2', name: 'Bob Williams', email: 'bob@example.com', role: 'customer', avatarUrl: getAvatarUrl(2), password: 'password' },
+  { id: 'user-3', name: 'Charlie Brown', email: 'charlie@support.ecotrack.com', role: 'support', avatarUrl: getAvatarUrl(3), password: 'password' },
+  { id: 'user-4', name: 'Diana Miller', email: 'diana@support.ecotrack.com', role: 'support', avatarUrl: getAvatarUrl(4), password: 'password' },
+  { id: 'user-5', name: 'Eve Davis', email: 'eve@admin.ecotrack.com', role: 'admin', avatarUrl: getAvatarUrl(5), password: 'password' },
 ];
 
 // In-memory data store for simplicity

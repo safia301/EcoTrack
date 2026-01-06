@@ -4,6 +4,7 @@ export type User = {
   email: string;
   role: 'customer' | 'support' | 'admin';
   avatarUrl?: string;
+  password?: string;
 };
 
 export type Complaint = {
