@@ -3,6 +3,7 @@
 import { addUser, getUserByEmail } from "@/lib/data";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { redirect } from 'next/navigation';
 
 type RegisterState = {
     success: boolean;
@@ -33,6 +34,7 @@ export async function registerUser(prevState: RegisterState, formData: FormData)
         
         cookies().set('eco-track-user-id', newUser.id, { httpOnly: true, path: '/' });
         
+        // This revalidate is important for data freshness, but the redirect will be handled by the client
         revalidatePath('/dashboard');
         
         return { success: true };
