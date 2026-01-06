@@ -1,0 +1,86 @@
+'use client';
+
+import { useTransition } from 'react';
+import Link from "next/link"
+import {
+  CircleUser,
+  Menu,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+import type { User } from "@/lib/definitions"
+import Image from "next/image"
+import AppSidebar from "./sidebar";
+import { logout } from "@/lib/actions";
+
+interface AppHeaderProps {
+    user: User;
+}
+
+export default function AppHeader({ user }: AppHeaderProps) {
+  const [isPending, startTransition] = useTransition();
+
+  const handleLogout = () => {
+      startTransition(() => {
+          logout();
+      });
+  };
+
+  return (
+    <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button
+            variant="outline"
+            size="icon"
+            className="shrink-0 md:hidden"
+          >
+            <Menu className="h-5 w-5" />
+            <span className="sr-only">Toggle navigation menu</span>
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="flex flex-col p-0 bg-card">
+          <AppSidebar user={user} />
+        </SheetContent>
+      </Sheet>
+      <div className="w-full flex-1">
+        {/* Can add a search bar here if needed */}
+      </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary" size="icon" className="rounded-full">
+            {user.avatarUrl ? (
+                <Image src={user.avatarUrl} width={32} height={32} alt={user.name} className="rounded-full" />
+            ) : (
+                <CircleUser className="h-5 w-5" />
+            )}
+            <span className="sr-only">Toggle user menu</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>
+            <p>{user.name}</p>
+            <p className="text-xs text-muted-foreground font-normal">{user.email}</p>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={handleLogout} disabled={isPending}>Logout</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </header>
+  )
+}
