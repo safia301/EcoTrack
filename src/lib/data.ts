@@ -3,7 +3,7 @@ import { PlaceHolderImages } from './placeholder-images';
 
 const getAvatarUrl = (seed: number) => PlaceHolderImages.find(p => p.id === `avatar-${seed}`)?.imageUrl || '';
 
-export const users: User[] = [
+export let users: User[] = [
   { id: 'user-1', name: 'Alice Johnson', email: 'alice@example.com', role: 'customer', avatarUrl: getAvatarUrl(1), password: 'password' },
   { id: 'user-2', name: 'Bob Williams', email: 'bob@example.com', role: 'customer', avatarUrl: getAvatarUrl(2), password: 'password' },
   { id: 'user-3', name: 'Charlie Brown', email: 'charlie@support.ecotrack.com', role: 'support', avatarUrl: getAvatarUrl(3), password: 'password' },
