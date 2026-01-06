@@ -3,7 +3,7 @@ import { PlaceHolderImages } from './placeholder-images';
 
 const getAvatarUrl = (seed: number) => PlaceHolderImages.find(p => p.id === `avatar-${seed}`)?.imageUrl || '';
 
-export let users: User[] = [
+export const users: User[] = [
   { id: 'user-1', name: 'Alice Johnson', email: 'alice@example.com', role: 'customer', avatarUrl: getAvatarUrl(1), password: 'password' },
   { id: 'user-2', name: 'Bob Williams', email: 'bob@example.com', role: 'customer', avatarUrl: getAvatarUrl(2), password: 'password' },
   { id: 'user-3', name: 'Charlie Brown', email: 'charlie@support.ecotrack.com', role: 'support', avatarUrl: getAvatarUrl(3), password: 'password' },
@@ -112,6 +112,6 @@ export const addUser = async (user: Omit<User, 'id'>) => {
         id: `user-${Date.now()}`,
         avatarUrl: getAvatarUrl(Math.floor(Math.random() * 5) + 1),
     };
-    users.push(newUser);
+    // users.push(newUser); // This is removed to prevent modifying the const
     return newUser;
 };
