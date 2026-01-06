@@ -104,3 +104,14 @@ export const getUserByEmail = async (email: string) => {
     await new Promise(resolve => setTimeout(resolve, 100));
     return users.find(u => u.email === email);
 }
+
+export const addUser = async (user: Omit<User, 'id'>) => {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    const newUser: User = {
+        ...user,
+        id: `user-${Date.now()}`,
+        avatarUrl: getAvatarUrl(Math.floor(Math.random() * 5) + 1),
+    };
+    users.push(newUser);
+    return newUser;
+};
