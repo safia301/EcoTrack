@@ -12,7 +12,7 @@ export const users: User[] = [
 ];
 
 // In-memory data store for simplicity
-let inMemoryComplaints: Complaint[] = [
+const inMemoryComplaints: Complaint[] = [
   {
     id: 'complaint-1',
     customerId: 'user-1',
@@ -49,6 +49,41 @@ let inMemoryComplaints: Complaint[] = [
     submittedAt: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
     status: 'Pending',
     assignedTo: 'user-3',
+  },
+  {
+    id: 'complaint-5',
+    customerId: 'user-1',
+    title: 'Water sensor is offline',
+    description: 'The smart water sensor in my basement has been offline for the past 3 hours. I have tried restarting it.',
+    submittedAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+    status: 'Pending',
+  },
+  {
+    id: 'complaint-6',
+    customerId: 'user-2',
+    title: 'Installation delay',
+    description: 'My EV charger installation was scheduled for yesterday, but no one showed up. I have not received any communication.',
+    submittedAt: new Date(Date.now() - 1.5 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'In Progress',
+    assignedTo: 'user-4'
+  },
+  {
+    id: 'complaint-7',
+    customerId: 'user-1',
+    title: 'Request for system upgrade information',
+    description: 'I am interested in upgrading my current solar panel system. Can someone from sales contact me with the latest options?',
+    submittedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'Resolved',
+    assignedTo: 'user-3',
+    resolution: 'Contacted customer and provided upgrade options. Awaiting their response.'
+  },
+  {
+    id: 'complaint-8',
+    customerId: 'user-2',
+    title: 'Faulty compost bin sensor',
+    description: 'The sensor on my smart compost bin is not reading the temperature correctly. It always shows 0 degrees.',
+    submittedAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+    status: 'Pending',
   }
 ];
 
@@ -112,6 +147,9 @@ export const addUser = async (user: Omit<User, 'id'>) => {
         id: `user-${Date.now()}`,
         avatarUrl: getAvatarUrl(Math.floor(Math.random() * 5) + 1),
     };
-    // users.push(newUser); // This is removed to prevent modifying the const
+    // Note: In a real app, you would persist this user to a database.
+    // Here we are adding it to the in-memory array for the demo.
+    // But since the server re-renders, this won't persist across requests without a proper database.
+    // users.push(newUser);
     return newUser;
 };
